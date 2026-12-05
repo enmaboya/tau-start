@@ -1,0 +1,40 @@
+{
+    "name": "@enmaboya/tau-start",
+    "version": "0.0.1",
+    "private": false,
+    "type": "module",
+    "bin": {
+        "tau-generate": "./src/cli/generateRoutes.mjs",
+        "tau-start": "./src/cli/startServer.mjs"
+    },
+    "exports": {
+        "./hooks": "./dist/pageProps/hooks/index.js",
+        "./loader": "./dist/pageProps/loadTauProps.js",
+        "./root": "./dist/routing/rootRoute.js",
+        "./server": "./dist/server/serverEntry.js",
+        "./vite": "./dist/vite/tauStart.js"
+    },
+    "dependencies": {
+        "@tanstack/virtual-file-routes": "1.162.0",
+        "srvx": "1.0.8"
+    },
+    "peerDependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.170.0",
+        "@vitejs/plugin-react": "^6.3.0",
+        "react": "^19.0.0",
+        "vite": "^8.0.0"
+    },
+    "scripts": {
+        "build": "vite build && tsc --project tsconfig.build.json && node fixDeclarationImports.mjs dist"
+    },
+    "files": [
+        "dist",
+        "src/cli"
+    ],
+    "devDependencies": {
+        "@types/node": "24.19.4",
+        "@types/react": "19.3.3",
+        "typescript": "6.0.3"
+    }
+}
